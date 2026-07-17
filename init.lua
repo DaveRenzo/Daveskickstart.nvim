@@ -94,6 +94,10 @@ vim.g.maplocalleader = ' '
 vim.keymap.set('n', '<leader>w', [[:%s/\s\+$//<CR>]], { noremap = true, silent = true, desc = 'remove trailing spaces' })
 vim.keymap.set('n', '<leader>a', [[:%s/\t/    /g<CR>]], { noremap = true, silent = true, desc = 'replace tabs' })
 
+--keymap for floating window for linter warnings
+vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { noremap = true, silent = true, desc = 'View Warnings' })
+
+
 -- personal settings for tabs and shit
 --local set = vim.opt
 vim.opt.tabstop = 4
@@ -733,7 +737,7 @@ require('lazy').setup({
                 callSnippet = 'Replace',
               },
               -- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
-              -- diagnostics = { disable = { 'missing-fields' } },
+               diagnostics = { disable = { 'missing-fields' }, globals = { 'vim' } },
             },
           },
         },
@@ -934,9 +938,20 @@ require('lazy').setup({
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
       -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
+--      vim.cmd.colorscheme 'tokyonight-night'
     end,
   },
+{
+      'sainnhe/gruvbox-material',
+      lazy = false,
+      priority = 1000,
+      config = function()
+        -- Optionally configure and load the colorscheme
+        -- directly inside the plugin declaration.
+        vim.g.gruvbox_material_enable_italic = true
+        vim.cmd.colorscheme('gruvbox-material')
+      end
+    },
 
   -- Highlight todo, notes, etc in comments
   { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
